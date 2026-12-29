@@ -1,0 +1,436 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		0D79E1B9D11C3FFF86E73F44 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6E3F9E8322422C53E8AA60D7;
+			remoteInfo = LumaTV;
+		};
+		0BFBC349D0C833CF37874ABA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2C37EF125A7E9061C28E18E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6E3F9E8322422C53E8AA60D7;
+			remoteInfo = LumaTV;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		9958B02DD56504C093BD6BFD /* LumaTV.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = LumaTV.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		329400C0C4C11623D5A745DF /* LumaTVTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = LumaTVTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A17A1E200363151C2C500F6C /* LumaTVUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = LumaTVUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DF6C92E2FD3A1E420EF96EA6 /* LumaTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LumaTV;
+			sourceTree = "<group>";
+		};
+		2EB16B3A619EEDAF75E31F77 /* LumaTVTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LumaTVTests;
+			sourceTree = "<group>";
+		};
+		1166D45C36CF12BB1D678BEA /* LumaTVUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LumaTVUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F3C6C45EC35DE5A0C76E76B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		17C7981756708605EC2FDAD5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		84E96262E00D210E582393BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		62BCE9422FF2D14F69AB80A1 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				DF6C92E2FD3A1E420EF96EA6 /* LumaTV */,
+				2EB16B3A619EEDAF75E31F77 /* LumaTVTests */,
+				1166D45C36CF12BB1D678BEA /* LumaTVUITests */,
+				FE0A091FDBFB3E9C31B7A1BD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9958B02DD56504C093BD6BFD /* LumaTV.app */,
+				329400C0C4C11623D5A745DF /* LumaTVTests.xctest */,
+				A17A1E200363151C2C500F6C /* LumaTVUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6E3F9E8322422C53E8AA60D7 /* LumaTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97C00A6AC127BFFF21BB349A /* Build configuration list for PBXNativeTarget "LumaTV" */;
+			buildPhases = (
+				9F6CFDA71726100422ED0371 /* Sources */,
+				F3C6C45EC35DE5A0C76E76B9 /* Frameworks */,
+				77E2E962A4211354C65D2950 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				DF6C92E2FD3A1E420EF96EA6 /* LumaTV */,
+			);
+			name = LumaTV;
+			packageProductDependencies = ();
+			productName = LumaTV;
+			productReference = 9958B02DD56504C093BD6BFD /* LumaTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4D55B2279B3BEBCB75F4D3AE /* LumaTVTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9373585938F5C52BB649EAAA /* Build configuration list for PBXNativeTarget "LumaTVTests" */;
+			buildPhases = (
+				8AC40E7AA3CD2F6DF905A2AA /* Sources */,
+				17C7981756708605EC2FDAD5 /* Frameworks */,
+				9C91A2CC87B33D98E00C8BE1 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				D925C1F288153AB486DF5452 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				2EB16B3A619EEDAF75E31F77 /* LumaTVTests */,
+			);
+			name = LumaTVTests;
+			packageProductDependencies = ();
+			productName = LumaTVTests;
+			productReference = 329400C0C4C11623D5A745DF /* LumaTVTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5FCABBA130FD7AAE5614EDAD /* LumaTVUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4FE03122CBC7B97EA117DEDB /* Build configuration list for PBXNativeTarget "LumaTVUITests" */;
+			buildPhases = (
+				C238387B691C4B7EB5E2A74A /* Sources */,
+				84E96262E00D210E582393BE /* Frameworks */,
+				A78303B723094B1456E3DB16 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				257249F464D856D47EA6ED0F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1166D45C36CF12BB1D678BEA /* LumaTVUITests */,
+			);
+			name = LumaTVUITests;
+			packageProductDependencies = ();
+			productName = LumaTVUITests;
+			productReference = A17A1E200363151C2C500F6C /* LumaTVUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2C37EF125A7E9061C28E18E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6E3F9E8322422C53E8AA60D7 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					4D55B2279B3BEBCB75F4D3AE = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 6E3F9E8322422C53E8AA60D7;
+					};
+					5FCABBA130FD7AAE5614EDAD = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 6E3F9E8322422C53E8AA60D7;
+					};
+				};
+			};
+			buildConfigurationList = 706787C6BC1313C376770261 /* Build configuration list for PBXProject "LumaTV" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 62BCE9422FF2D14F69AB80A1 /* Main */;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6E3F9E8322422C53E8AA60D7 /* LumaTV */,
+				4D55B2279B3BEBCB75F4D3AE /* LumaTVTests */,
+				5FCABBA130FD7AAE5614EDAD /* LumaTVUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		77E2E962A4211354C65D2950 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C91A2CC87B33D98E00C8BE1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A78303B723094B1456E3DB16 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9F6CFDA71726100422ED0371 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8AC40E7AA3CD2F6DF905A2AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C238387B691C4B7EB5E2A74A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D925C1F288153AB486DF5452 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E3F9E8322422C53E8AA60D7 /* LumaTV */;
+			targetProxy = 0D79E1B9D11C3FFF86E73F44 /* PBXContainerItemProxy */;
+		};
+		257249F464D856D47EA6ED0F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E3F9E8322422C53E8AA60D7 /* LumaTV */;
+			targetProxy = 0BFBC349D0C833CF37874ABA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BFD315016DE16320F7E2120C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		1D8C0C6B1D22EA8C7669B263 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		034BFA9C495B34B9E017179D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.luma.player.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Luma TV";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = Debug;
+		};
+		0A33293A8BBB82C5E1591D99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.luma.player.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = "Luma TV";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = Release;
+		};
+		027A52EAB88494C3335EBF69 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.luma.player.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaTV.app/LumaTV";
+			};
+			name = Debug;
+		};
+		FC966B5A8F40FC6C23B0CE16 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.luma.player.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaTV.app/LumaTV";
+			};
+			name = Release;
+		};
+		C387DBA937FE7A3466C5DFF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.luma.player.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = LumaTV;
+			};
+			name = Debug;
+		};
+		D57EBCA43C5D73FE626D4152 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = tv.luma.player.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = LumaTV;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		706787C6BC1313C376770261 /* Build configuration list for PBXProject "LumaTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BFD315016DE16320F7E2120C /* Debug */,
+				1D8C0C6B1D22EA8C7669B263 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97C00A6AC127BFFF21BB349A /* Build configuration list for PBXNativeTarget "LumaTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				034BFA9C495B34B9E017179D /* Debug */,
+				0A33293A8BBB82C5E1591D99 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9373585938F5C52BB649EAAA /* Build configuration list for PBXNativeTarget "LumaTVTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				027A52EAB88494C3335EBF69 /* Debug */,
+				FC966B5A8F40FC6C23B0CE16 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4FE03122CBC7B97EA117DEDB /* Build configuration list for PBXNativeTarget "LumaTVUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C387DBA937FE7A3466C5DFF9 /* Debug */,
+				D57EBCA43C5D73FE626D4152 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2C37EF125A7E9061C28E18E /* Project object */;
+}
