@@ -1,0 +1,46 @@
+name: Luma TV iOS
+on:
+  push:
+    branches: [main, 'codex/ios-*']
+    paths: ['ios/**']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    if: github.event.repository.visibility == 'public'
+    runs-on: macos-15
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build unsigned device and simulator apps
+        run: ./verify.sh build
+      - name: Save development builds
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LumaTV-development-${{ github.sha }}
+          path: ios/build/*.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Test the app on an iPhone Simulator
+        run: ./verify.sh test
+      - name: Save test results and simulator screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iPhone-tests-${{ github.sha }}
+          path: |
+            ios/build/*.xcresult
+            ios/build/screenshots
+          retention-days: 7
