@@ -238,6 +238,7 @@ struct FullScreenPlayer: View {
     let onSelect: (Channel) -> Void
     let close: () -> Void
     @State private var showHistory = false
+    @Environment(\.scenePhase) private var phase
     @Environment(\.verticalSizeClass) private var verticalSize
 
     private var recent: [Channel] {
@@ -330,6 +331,7 @@ struct FullScreenPlayer: View {
                 }
             }
             .presentationDetents([.medium, .large])
+            .privacyCover(phase)
         }
     }
 }

@@ -95,24 +95,24 @@ struct RootView: View {
                 .privacyCover(phase)
         }
         .alert("Luma TV", isPresented: Binding(get: { session.failure != nil }, set: { if !$0 { session.failure = nil } })) {
-            if let choice = session.library.selection, session.catalogue == nil {
+            if let choice = session.retrySelection, session.catalogue == nil {
                 Button("Retry") { session.select(choice) }
             }
             Button("OK", role: .cancel) { session.failure = nil }
         } message: { Text(session.failure ?? "") }
         .privacyCover(phase)
-        .task { session.open() }
         .task(id: phase) {
             guard phase == .active else { return }
+            session.open()
             while !Task.isCancelled {
                 await session.refreshProfileIfNeeded()
-                do { try await Task.sleep(for: .seconds(900)) } catch { return }
+                do { try await Task.sleep(for: .seconds(30)) } catch { return }
             }
         }
     }
 }
 
-private extension View {
+extension View {
     func privacyCover(_ phase: ScenePhase) -> some View {
         overlay {
             if phase != .active {

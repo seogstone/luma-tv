@@ -3,10 +3,12 @@ import Security
 
 /// A single Keychain item makes profile changes atomic. The iPhone never exports this library.
 struct Keychain {
+    var account = "local-viewers-v1"
+
     private var key: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
          kSecAttrService as String: (Bundle.main.bundleIdentifier ?? "tv.luma.player.ios") + ".library",
-         kSecAttrAccount as String: "local-viewers-v1"]
+         kSecAttrAccount as String: account]
     }
 
     func read() throws -> Library {

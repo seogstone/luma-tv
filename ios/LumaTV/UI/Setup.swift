@@ -70,7 +70,8 @@ struct ProfileList: View {
                 if let pending {
                     Text("Check both words").font(.headline)
                     Text(pending.phrase).font(.title.bold()).foregroundStyle(.tint)
-                    Text("Approve only if both words match in Luma Profiles.")
+                    Text("Approve only if both words match in Luma Profiles. Then return here.")
+                    Link("Open Luma Profiles", destination: URL(string: "https://luma.grwst.one")!)
                     HStack {
                         ProgressView()
                         Text("Waiting for approval")
@@ -156,10 +157,16 @@ struct ProfileList: View {
                 pending = challenge
                 while !Task.isCancelled {
                     try await Task.sleep(for: .seconds(4))
-                    if let grant = try await session.profiles.poll(challenge) {
-                        try Task.checkCancellation()
-                        try session.link(grant)
-                        return
+                    guard UIApplication.shared.applicationState == .active else { continue }
+                    do {
+                        if let grant = try await session.profiles.poll(challenge) {
+                            try Task.checkCancellation()
+                            try session.link(grant)
+                            return
+                        }
+                    } catch ProfileError.connection {
+                        // Switching back from Safari can briefly interrupt the network.
+                        guard Date() < challenge.expiresAt else { throw ProfileError.expired }
                     }
                 }
             } catch { if !Task.isCancelled { self.error = session.message(error) } }

@@ -26,23 +26,28 @@ final class Session: ObservableObject {
     @Published var menu = false
     @Published var fullscreen = false
     @Published var failure: String?
+    private(set) var retrySelection: Selection?
     @Published var filter = SectionFilter.all
     @Published var query = ""
     let playback = Playback()
-    let profiles = ProfileClient()
-    private let provider = Provider()
+    let profiles: ProfileClient
+    private let provider: Provider
     private let vault = Keychain()
     private var loadTask: Task<Void, Never>?
     private var guideTask: Task<Void, Never>?
     private var opened = false
     private var lastSync = Date.distantPast
 
-    private var isolated: Bool {
+    private let isolated: Bool
+
+    init(profiles: ProfileClient = ProfileClient(), provider: Provider = Provider(), isolated: Bool = false) {
+        self.profiles = profiles
+        self.provider = provider
         #if DEBUG
-        return ProcessInfo.processInfo.arguments.contains("-offline-ui-test") ||
+        self.isolated = isolated || ProcessInfo.processInfo.arguments.contains("-offline-ui-test") ||
             ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
         #else
-        return false
+        self.isolated = isolated
         #endif
     }
 
@@ -82,6 +87,8 @@ final class Session: ObservableObject {
             defer { if !Task.isCancelled { busy = false } }
             do {
                 try Task.checkCancellation()
+                // A failed viewer switch must never resume the previous person's service.
+                if library.selection != nil { try save { $0.selection = nil } }
                 let loaded: Catalogue
                 switch choice {
                 case .sample:
@@ -113,7 +120,11 @@ final class Session: ObservableObject {
                 refreshGuide()
             } catch {
                 guard !Task.isCancelled else { return }
-                if error as? ProfileError == .revoked { try? save { $0.remove(choice) } }
+                if error as? ProfileError == .revoked {
+                    try? save { $0.remove(choice) }
+                } else if service == nil {
+                    retrySelection = choice
+                }
                 failure = message(error)
             }
         }
@@ -131,6 +142,7 @@ final class Session: ObservableObject {
         query = ""
         guideStatus = ""
         failure = nil
+        retrySelection = nil
     }
 
     func refreshGuide() {
@@ -215,7 +227,12 @@ final class Session: ObservableObject {
         guard library.viewer != nil, page == nil, !menu,
               Date().timeIntervalSince(lastSync) >= 180 else { return }
         do { try await update() }
-        catch { if !Task.isCancelled { failure = message(error) } }
+        catch {
+            if !Task.isCancelled {
+                lastSync = Date()
+                failure = message(error)
+            }
+        }
     }
 
     func remove(_ choice: Selection, locallyOnly: Bool = false) async throws {
@@ -232,7 +249,12 @@ final class Session: ObservableObject {
     }
 
     func message(_ error: Error) -> String {
-        if let known = error as? LocalizedError, let text = known.errorDescription { return text }
-        return ServiceError.connection.localizedDescription
+        // URLSession and media errors can include a credential-bearing URL.
+        switch error {
+        case let issue as ProfileError: return issue.localizedDescription
+        case let issue as ServiceError: return issue.localizedDescription
+        case let issue as Playlist.Failure: return issue.localizedDescription
+        default: return ServiceError.connection.localizedDescription
+        }
     }
 }

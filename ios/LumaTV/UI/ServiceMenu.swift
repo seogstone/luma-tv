@@ -4,7 +4,6 @@ import SwiftUI
 struct ServiceMenu: View {
     @EnvironmentObject var session: Session
     @State private var confirming = false
-    @State private var error: String?
     @AccessibilityFocusState private var focused: Bool
     @ScaledMetric private var maxHeight: CGFloat = 414
 
@@ -28,7 +27,7 @@ struct ServiceMenu: View {
                     option("Customise") { session.page = .customise }
                     option("TV guide") { session.page = .guide }
                     option(session.library.viewer.map { "Profiles  ·  " + $0.name } ?? "Profiles") { session.page = .profiles }
-                    option(signOut) { confirming = true }
+                    option(signOut, dismiss: false) { confirming = true }
                 }
                 .padding(.bottom, 8)
             }
@@ -52,13 +51,17 @@ struct ServiceMenu: View {
                 }
             }
         } message: {
-            Text(session.library.viewer == nil ? "This removes the current login and its saved preferences from this iPhone." : "Other devices will stay linked.")
+            if session.sample {
+                Text("This clears sample favourites. Your TV logins stay on this iPhone.")
+            } else {
+                Text(session.library.viewer == nil ? "This removes the current login and its saved preferences from this iPhone." : "Other devices will stay linked.")
+            }
         }
     }
 
-    private func option(_ text: String, perform: @escaping () -> Void) -> some View {
+    private func option(_ text: String, dismiss: Bool = true, perform: @escaping () -> Void) -> some View {
         Button {
-            if text != signOut { session.menu = false }
+            if dismiss { session.menu = false }
             perform()
         } label: {
             Text(text).multilineTextAlignment(.leading).padding(.vertical, 10).padding(.horizontal, 24)
@@ -147,7 +150,8 @@ struct AppInfo: View {
                 Text("Development builds update through Xcode. Open the iPhone project to check for changes and follow the installation guide.")
                 Link("Check iPhone source and updates", destination: Self.project)
                 ShareLink(item: Self.project) { Label("Share Luma TV for iPhone", systemImage: "square.and.arrow.up") }
-            } header: { Text("Luma TV for iPhone · " + Self.version)
+            } header: {
+                Text("Luma TV for iPhone · " + Self.version)
             } footer: {
                 Text("Shares the public iPhone project only. Each viewer signs their own development build and links their own profile.")
             }
